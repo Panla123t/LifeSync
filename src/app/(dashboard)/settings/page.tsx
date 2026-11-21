@@ -73,7 +73,7 @@ export default function SettingsPage() {
   // LINE Connection State
   const [showLineModal, setShowLineModal] = useState(false);
   const [lineToken, setLineToken] = useState<string | null>(null);
-  const [lineOaUrl, setLineOaUrl] = useState<string>('https://line.me/R/ti/p/@lifesync');
+  const [lineOaUrl, setLineOaUrl] = useState<string>('https://line.me/R/ti/p/@766iowmg');
   const [loadingToken, setLoadingToken] = useState(false);
   const [copiedToken, setCopiedToken] = useState(false);
   const [checkingLineStatus, setCheckingLineStatus] = useState(false);

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { verifyOAuthState } from '@/lib/auth/lineState';
+import { getAppUrl } from '@/lib/line/client';
 import type { User } from '@supabase/supabase-js';
 
 function getBaseUrl(req: NextRequest): string {
@@ -9,11 +10,11 @@ function getBaseUrl(req: NextRequest): string {
   const host = forwardedHost || req.headers.get('host');
   const proto = req.headers.get('x-forwarded-proto') || (req.url.startsWith('https') ? 'https' : 'http');
 
-  if (host) {
+  if (host && !host.includes('localhost') && !host.includes('127.0.0.1')) {
     return `${proto}://${host}`;
   }
 
-  return process.env.APP_BASE_URL?.replace(/\/$/, '') || 'https://life-sync-panla123ts-projects.vercel.app';
+  return getAppUrl();
 }
 
 export async function GET(req: NextRequest) {

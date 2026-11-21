@@ -170,28 +170,59 @@ const DEFAULT_APP_URL = 'https://life-sync-panla123ts-projects.vercel.app';
 
 export function getAppUrl(): string {
   const envUrl = process.env.APP_BASE_URL;
-  // If not set or points to local development host, always use the real production Vercel URL
-  if (!envUrl || envUrl.includes('localhost') || envUrl.includes('127.0.0.1')) {
+  if (!envUrl || typeof envUrl !== 'string') {
     return DEFAULT_APP_URL;
   }
   let clean = envUrl.trim();
-  if (clean.endsWith('/')) clean = clean.slice(0, -1);
-  return clean;
+  if ((clean.startsWith('"') && clean.endsWith('"')) || (clean.startsWith("'") && clean.endsWith("'"))) {
+    clean = clean.slice(1, -1).trim();
+  }
+  // If localhost, 127.0.0.1, placeholder, or dummy domain
+  if (
+    !clean ||
+    clean.includes('localhost') ||
+    clean.includes('127.0.0.1') ||
+    clean.includes('placeholder') ||
+    clean.includes('your-app') ||
+    clean.includes('lifesync.app')
+  ) {
+    return DEFAULT_APP_URL;
+  }
+  // Sanitize to origin only (prevents accidental subpaths like /dashboard or trailing slashes)
+  try {
+    if (!clean.startsWith('http://') && !clean.startsWith('https://')) {
+      clean = `https://${clean}`;
+    }
+    const parsed = new URL(clean);
+    return `${parsed.protocol}//${parsed.host}`;
+  } catch {
+    return DEFAULT_APP_URL;
+  }
 }
 
 export function getLiffUrl(subPath: string = ''): string {
-  const liffId = process.env.NEXT_PUBLIC_LINE_LIFF_ID;
   const path = subPath ? (subPath.startsWith('/') ? subPath : `/${subPath}`) : '';
-  if (liffId && liffId !== 'your-line-liff-id') {
-    return `https://liff.line.me/${liffId}${path}`;
+  const liffId = process.env.NEXT_PUBLIC_LINE_LIFF_ID;
+  // Only use LIFF URL if a valid real LIFF ID is explicitly configured (format: numbers-alphanumeric)
+  if (
+    liffId &&
+    typeof liffId === 'string' &&
+    liffId !== 'your-line-liff-id' &&
+    !liffId.includes('placeholder') &&
+    /^\d{5,15}-[a-zA-Z0-9_-]{5,20}$/.test(liffId.trim())
+  ) {
+    return `https://liff.line.me/${liffId.trim()}${path}`;
   }
+  // Always fallback to the real direct production web application URL
   return `${getAppUrl()}${path}`;
 }
 
 export function createWelcomeMessage(appUrl: string = getAppUrl()): LineMessage {
+  const settingsUrl = `${appUrl}/settings`;
+  const dashboardUrl = `${appUrl}/dashboard`;
   return {
     type: 'text',
-    text: `สวัสดีครับ! ผม "ซันนี่" (Sunny) เพื่อนคู่คิดดูแลสุขภาพของคุณจาก LifeSync นะครับ ☀️🌿\n\nดีใจมากๆ ที่ได้เป็นเพื่อนกันครับ! ผมจะคอยแวะมาสะกิดเตือนให้จิบน้ำ ทานอาหารให้อร่อย และพักผ่อนให้เพียงพอแบบเป็นกันเอง ไม่มีกดดันเลยครับ 😊\n\n🔗 เพื่อให้ผมรู้จักคุณและช่วยบันทึกแต้มสุขภาพ:\n• เข้าเว็บแอป LifeSync > เมนู Settings > กด "เชื่อมต่อ LINE" แล้วนำรหัส 6 หลักมาส่งให้ผม\n• หรือพิมพ์ "อีเมล" ที่คุณใช้สมัครในห้องแชทนี้ได้เลยครับ!`,
+    text: `สวัสดีครับ! ผม "ซันนี่" (Sunny) เพื่อนคู่คิดดูแลสุขภาพของคุณจาก LifeSync นะครับ ☀️🌿\n\nดีใจมากๆ ที่ได้เป็นเพื่อนกันครับ! ผมจะคอยแวะมาสะกิดเตือนให้จิบน้ำ ทานอาหารให้อร่อย และพักผ่อนให้เพียงพอแบบเป็นกันเอง ไม่มีกดดันเลยครับ 😊\n\n🔗 เพื่อให้ผมรู้จักคุณและช่วยบันทึกแต้มสุขภาพ:\n1. เข้าสู่ระบบเว็บแอป LifeSync:\n👉 ${settingsUrl}\n2. ไปที่เมนู Settings > กด "เชื่อมต่อ LINE" แล้วนำรหัส 6 หลักมาส่งให้ผม\n3. หรือพิมพ์ "อีเมล" ที่คุณใช้สมัครในห้องแชทนี้ได้ทันทีเลยครับ!`,
     quickReply: {
       items: [
         {
@@ -199,7 +230,15 @@ export function createWelcomeMessage(appUrl: string = getAppUrl()): LineMessage 
           action: {
             type: 'uri',
             label: '🔗 เปิดเว็บแอป LifeSync',
-            uri: `${appUrl}/settings`,
+            uri: settingsUrl,
+          },
+        },
+        {
+          type: 'action',
+          action: {
+            type: 'uri',
+            label: '📊 เข้าแดชบอร์ด',
+            uri: dashboardUrl,
           },
         },
         {

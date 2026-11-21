@@ -1,16 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateOAuthState } from '@/lib/auth/lineState';
+import { getAppUrl } from '@/lib/line/client';
 
 function getBaseUrl(req: NextRequest): string {
   const forwardedHost = req.headers.get('x-forwarded-host');
   const host = forwardedHost || req.headers.get('host');
   const proto = req.headers.get('x-forwarded-proto') || (req.url.startsWith('https') ? 'https' : 'http');
 
-  if (host) {
+  if (host && !host.includes('localhost') && !host.includes('127.0.0.1')) {
     return `${proto}://${host}`;
   }
 
-  return process.env.APP_BASE_URL?.replace(/\/$/, '') || 'https://life-sync-panla123ts-projects.vercel.app';
+  return getAppUrl();
 }
 
 export async function GET(req: NextRequest) {
