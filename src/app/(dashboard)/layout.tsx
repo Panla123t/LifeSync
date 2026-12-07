@@ -2,6 +2,7 @@ import BottomNav from '@/components/shared/BottomNav';
 import DesktopSidebar from '@/components/shared/DesktopSidebar';
 import SunnyChatDrawer from '@/components/coach/SunnyChatDrawer';
 import ProfileEnsurer from '@/components/shared/ProfileEnsurer';
+import UserGuideModal from '@/components/shared/UserGuideModal';
 
 export default function DashboardLayout({
   children,
@@ -11,6 +12,7 @@ export default function DashboardLayout({
   return (
     <div className="min-h-screen bg-[#F8FAF8] dark:bg-[#0B0F19] text-slate-800 dark:text-slate-100 flex transition-colors duration-200">
       <ProfileEnsurer />
+      <UserGuideModal />
       {/* 1. Desktop & Tablet Sidebar (Visible on md: and above) */}
       <DesktopSidebar />
 
