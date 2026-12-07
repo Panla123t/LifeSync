@@ -1,12 +1,15 @@
 import BottomNav from '@/components/shared/BottomNav';
 import DesktopSidebar from '@/components/shared/DesktopSidebar';
 import SunnyChatDrawer from '@/components/coach/SunnyChatDrawer';
+import { ensureUserProfile } from '@/lib/supabase/ensureProfile';
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  await ensureUserProfile();
+
   return (
     <div className="min-h-screen bg-[#F8FAF8] dark:bg-[#0B0F19] text-slate-800 dark:text-slate-100 flex transition-colors duration-200">
       {/* 1. Desktop & Tablet Sidebar (Visible on md: and above) */}
