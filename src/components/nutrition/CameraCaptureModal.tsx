@@ -22,6 +22,7 @@ export default function CameraCaptureModal({
   const streamRef = useRef<MediaStream | null>(null);
   const [facingMode, setFacingMode] = useState<'environment' | 'user'>('environment');
   const [ready, setReady] = useState(false);
+  const [cameraError, setCameraError] = useState(false);
 
   const stopStream = () => {
     if (streamRef.current) {
@@ -41,9 +42,9 @@ export default function CameraCaptureModal({
 
     async function startCamera() {
       stopStream();
+      setCameraError(false);
       if (!navigator.mediaDevices?.getUserMedia) {
-        onClose();
-        onFallbackInput();
+        setCameraError(true);
         return;
       }
 
@@ -66,8 +67,7 @@ export default function CameraCaptureModal({
         }
       } catch {
         if (!cancelled) {
-          onClose();
-          onFallbackInput();
+          setCameraError(true);
         }
       }
     }
@@ -145,9 +145,34 @@ export default function CameraCaptureModal({
           autoPlay
           className="w-full h-full object-cover"
         />
-        {!ready && (
+        {!ready && !cameraError && (
           <div className="absolute inset-0 flex items-center justify-center text-white/70 text-xs">
             {locale === 'th' ? 'กำลังเปิดกล้อง...' : 'Opening camera...'}
+          </div>
+        )}
+        {cameraError && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white space-y-3 bg-slate-900/95">
+            <p className="text-sm font-bold">
+              {locale === 'th'
+                ? 'เบราว์เซอร์นี้ไม่อนุญาตให้เปิดกล้องโดยตรง'
+                : 'Camera access is blocked in this browser'}
+            </p>
+            <p className="text-xs text-white/70 leading-relaxed">
+              {locale === 'th'
+                ? 'หากเปิดผ่านแชต LINE แนะนำให้กดมุมขวาบนเพื่อ "เปิดในเบราว์เซอร์ (Chrome)" หรือเลือกภาพจากอัลบั้มด้านล่างครับ'
+                : 'If opened inside LINE, tap the top-right menu to open in Chrome, or choose from your album below.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                stopStream();
+                onClose();
+                onFallbackInput();
+              }}
+              className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
+            >
+              {locale === 'th' ? 'เลือกรูปจากอัลบั้ม / กล้องระบบ' : 'Choose from Album / System'}
+            </button>
           </div>
         )}
       </div>
