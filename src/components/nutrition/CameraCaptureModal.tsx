@@ -151,28 +151,51 @@ export default function CameraCaptureModal({
           </div>
         )}
         {cameraError && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white space-y-3 bg-slate-900/95">
-            <p className="text-sm font-bold">
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-5 text-center text-white space-y-3 bg-slate-900/95">
+            <p className="text-sm font-bold text-amber-300">
               {locale === 'th'
-                ? 'เบราว์เซอร์นี้ไม่อนุญาตให้เปิดกล้องโดยตรง'
-                : 'Camera access is blocked in this browser'}
+                ? 'เบราว์เซอร์ในแชต LINE ไม่อนุญาตให้เปิดกล้องโดยตรง'
+                : 'LINE In-App Browser blocks direct camera access'}
             </p>
-            <p className="text-xs text-white/70 leading-relaxed">
-              {locale === 'th'
-                ? 'หากเปิดผ่านแชต LINE แนะนำให้กดมุมขวาบนเพื่อ "เปิดในเบราว์เซอร์ (Chrome)" หรือเลือกภาพจากอัลบั้มด้านล่างครับ'
-                : 'If opened inside LINE, tap the top-right menu to open in Chrome, or choose from your album below.'}
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                stopStream();
-                onClose();
-                onFallbackInput();
-              }}
-              className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
-            >
-              {locale === 'th' ? 'เลือกรูปจากอัลบั้ม / กล้องระบบ' : 'Choose from Album / System'}
-            </button>
+            <div className="w-full max-w-xs text-left text-xs text-white/85 bg-white/10 rounded-2xl p-3.5 space-y-1.5 leading-relaxed">
+              <p className="font-bold text-white">
+                {locale === 'th' ? 'วิธีเปิดในเบราว์เซอร์นอก (เพื่อใช้กล้อง):' : 'How to open in external browser:'}
+              </p>
+              <p>
+                {locale === 'th'
+                  ? '1. แตะปุ่ม ⋮ (มุมขวาบน) หรือไอคอนแชร์ (มุมขวาล่าง)'
+                  : '1. Tap ⋮ (top-right) or Share icon (bottom-right)'}
+              </p>
+              <p>
+                {locale === 'th'
+                  ? '2. เลือก "เปิดด้วยเบราว์เซอร์เริ่มต้น" / "Open in Chrome / Safari"'
+                  : '2. Select "Open in default browser / Chrome / Safari"'}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  if (typeof window !== 'undefined') {
+                    navigator.clipboard?.writeText(window.location.href).catch(() => {});
+                  }
+                }}
+                className="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold cursor-pointer"
+              >
+                {locale === 'th' ? 'คัดลอกลิงก์ไปเปิดใน Chrome' : 'Copy Link for Chrome'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  stopStream();
+                  onClose();
+                  onFallbackInput();
+                }}
+                className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
+              >
+                {locale === 'th' ? 'เลือกรูปจากอัลบั้มแทน' : 'Choose from Album'}
+              </button>
+            </div>
           </div>
         )}
       </div>
