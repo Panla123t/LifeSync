@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import FloatingGlassModal from '@/components/shared/FloatingGlassModal';
+import CameraCaptureModal from '@/components/nutrition/CameraCaptureModal';
 import { 
   Utensils, 
   Plus, 
@@ -29,6 +30,7 @@ export default function NutritionPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const [showCameraModal, setShowCameraModal] = useState(false);
 
   // New Meal Form State
   const [foodName, setFoodName] = useState('');
@@ -122,10 +124,7 @@ export default function NutritionPage() {
     });
   };
 
-  const handleImageSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
+  const processImageFile = async (file: File) => {
     setAiNote(null);
     setAiDemoNotice(null);
     setAnalyzedSuccess(false);
@@ -145,6 +144,14 @@ export default function NutritionPage() {
     } catch (err) {
       console.error('Image compression failed:', err);
       setAnalyzingImage(false);
+    }
+  };
+
+  const handleImageSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      await processImageFile(file);
     } finally {
       e.target.value = '';
     }
@@ -359,7 +366,7 @@ export default function NutritionPage() {
               <div className="grid grid-cols-2 gap-2 pt-0.5">
                 <button
                   type="button"
-                  onClick={() => cameraInputRef.current?.click()}
+                  onClick={() => setShowCameraModal(true)}
                   className="py-2.5 px-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-md active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Camera className="h-4 w-4" />
@@ -632,6 +639,14 @@ export default function NutritionPage() {
           </button>
         </div>
       </div>
+
+      <CameraCaptureModal
+        isOpen={showCameraModal}
+        locale={locale}
+        onClose={() => setShowCameraModal(false)}
+        onCapture={(file) => processImageFile(file)}
+        onFallbackInput={() => cameraInputRef.current?.click()}
+      />
     </div>
   );
 }
