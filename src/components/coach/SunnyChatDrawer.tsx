@@ -158,34 +158,25 @@ export default function SunnyChatDrawer() {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="group relative flex items-center gap-2.5 bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-600 text-white p-2.5 pr-4 rounded-full shadow-[0_8px_25px_rgba(245,158,11,0.4)] hover:shadow-[0_10px_30px_rgba(245,158,11,0.55)] active:scale-95 transition-all duration-300 cursor-pointer border-2 border-white/40"
+            className="group relative flex items-center justify-center bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-600 text-white p-1.5 rounded-full shadow-[0_8px_25px_rgba(245,158,11,0.4)] hover:shadow-[0_10px_30px_rgba(245,158,11,0.55)] active:scale-95 transition-all duration-300 cursor-pointer border-2 border-white/50"
             aria-label="Chat with Sunny"
           >
             {/* Sunny Avatar */}
-            <div className="w-9 h-9 rounded-full overflow-hidden bg-amber-100 border border-white/60 shrink-0 relative">
+            <div className="w-11 h-11 rounded-full overflow-hidden bg-amber-100 border border-white/60 shrink-0 relative">
               <Image
                 src="/mascot/sunny-avatar.jpg"
                 alt="Sunny Mascot"
-                width={36}
-                height={36}
+                width={44}
+                height={44}
                 className="w-full h-full object-cover"
                 onError={(e) => {
                   // Fallback to emoji
                   (e.target as HTMLElement).style.display = 'none';
                 }}
               />
-              <span className="absolute inset-0 flex items-center justify-center text-lg">☀️</span>
+              <span className="absolute inset-0 flex items-center justify-center text-xl">☀️</span>
             </div>
-
-            <div className="text-left">
-              <div className="flex items-center gap-1">
-                <span className="text-xs font-black tracking-tight leading-none">ซันนี่ AI</span>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              </div>
-              <span className="text-[10px] text-amber-100 font-semibold leading-tight block">
-                {isThai ? 'ปรึกษาโค้ช' : 'Ask Coach'}
-              </span>
-            </div>
+            <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white dark:border-slate-900 animate-pulse" />
           </button>
         </div>
       )}

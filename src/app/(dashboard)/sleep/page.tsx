@@ -626,9 +626,9 @@ export default function SleepPage() {
         )}
       </div>
 
-      {/* Floating Add Sleep Button (Bottom-Left on mobile so it never overlaps Sunny AI) */}
+      {/* Floating Centered Add Sleep Button (Above BottomNav on mobile) */}
       <div className="fixed bottom-20 left-0 right-0 z-30 pointer-events-none md:hidden">
-        <div className="max-w-md mx-auto px-4 flex justify-start">
+        <div className="max-w-md mx-auto px-4 flex justify-center">
           <button
             type="button"
             onClick={() => {

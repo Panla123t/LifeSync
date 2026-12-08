@@ -702,14 +702,14 @@ export default function QuestsPage() {
                   return (
                     <div
                       key={member.id}
-                      className={`p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
+                      className={`p-3.5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 ${
                         member.isCurrentUser
                           ? 'bg-gradient-to-r from-emerald-50/70 via-teal-50/40 to-emerald-50/70 dark:from-emerald-950/30 dark:via-teal-950/20 dark:to-emerald-950/30 border-emerald-300 dark:border-emerald-700 shadow-sm'
                           : 'bg-slate-50/60 dark:bg-slate-800/40 border-slate-200/60 dark:border-slate-800/60'
                       }`}
                     >
                       {/* Left: Rank & Avatar & Info */}
-                      <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex items-center gap-3 min-w-0 w-full sm:w-auto">
                         {/* Rank Badge */}
                         <div className="w-7 text-center shrink-0">
                           {rank === 1 ? (
@@ -749,7 +749,7 @@ export default function QuestsPage() {
                       </div>
 
                       {/* Right: Streak & Points & Cheer Button */}
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pl-10 sm:pl-0">
                         {/* Streak Pill */}
                         <div className="hidden sm:flex items-center gap-1 bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 px-2 py-1 rounded-xl text-[10px] font-bold">
                           <Flame className="h-3 w-3 fill-orange-500 text-orange-500" />
