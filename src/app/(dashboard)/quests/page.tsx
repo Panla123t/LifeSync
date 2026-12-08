@@ -393,11 +393,11 @@ export default function QuestsPage() {
       </div>
 
       {/* Tab Switcher: Quests vs Milestone Badges vs Community */}
-      <div className="flex p-1 bg-slate-200/70 dark:bg-slate-800/70 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-slate-700/60 shadow-xs">
+      <div className="w-full overflow-hidden flex p-1 gap-1 bg-slate-200/70 dark:bg-slate-800/70 backdrop-blur-md rounded-2xl border border-slate-200/60 dark:border-slate-700/60 shadow-xs">
         <button
           type="button"
           onClick={() => setActiveTab('quests')}
-          className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
+          className={`flex-1 min-w-0 py-2 px-1.5 sm:px-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
             activeTab === 'quests'
               ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -416,13 +416,13 @@ export default function QuestsPage() {
         <button
           type="button"
           onClick={() => setActiveTab('badges')}
-          className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
+          className={`flex-1 min-w-0 py-2 px-1.5 sm:px-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
             activeTab === 'badges'
               ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-xs'
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
-          <Trophy className="h-3.5 w-3.5 shrink-0" />
+          <Trophy className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
           <span className="truncate">{t.quests.tabBadges}</span>
           <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold shrink-0 ${
             activeTab === 'badges'
@@ -436,13 +436,13 @@ export default function QuestsPage() {
         <button
           type="button"
           onClick={() => setActiveTab('community')}
-          className={`flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
+          className={`flex-1 min-w-0 py-2 px-1.5 sm:px-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
             activeTab === 'community'
               ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs'
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
-          <Users className="h-3.5 w-3.5 shrink-0" />
+          <Users className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
           <span className="truncate">{t.quests.tabCommunity}</span>
           <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold shrink-0 ${
             activeTab === 'community'
