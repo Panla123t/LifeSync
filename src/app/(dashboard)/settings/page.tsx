@@ -70,6 +70,11 @@ export default function SettingsPage() {
   const [savingGoals, setSavingGoals] = useState(false);
   const [goalsSavedMessage, setGoalsSavedMessage] = useState(false);
 
+  // User Bug Report / Feedback State
+  const [feedbackText, setFeedbackText] = useState('');
+  const [sendingFeedback, setSendingFeedback] = useState(false);
+  const [feedbackSent, setFeedbackSent] = useState(false);
+
   // LINE Connection State
   const [showLineModal, setShowLineModal] = useState(false);
   const [lineToken, setLineToken] = useState<string | null>(null);
@@ -570,14 +575,23 @@ export default function SettingsPage() {
             <form onSubmit={handleSaveGoals} className="space-y-4 pt-1">
               {/* Water Target */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <label className="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                     <Droplets className="h-4 w-4 text-sky-500" />
                     <span>{t.settings.dailyWaterGoal}</span>
                   </label>
-                  <span className="text-sm font-extrabold text-sky-600 dark:text-sky-400 font-mono">
-                    {dailyWaterGoal.toLocaleString()} ml
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="number"
+                      min={500}
+                      max={6000}
+                      step={50}
+                      value={dailyWaterGoal}
+                      onChange={(e) => setDailyWaterGoalState(Number(e.target.value) || 0)}
+                      className="w-24 px-2.5 py-1 text-right text-sm font-extrabold text-sky-600 dark:text-sky-400 font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500"
+                    />
+                    <span className="text-xs font-bold text-slate-500">ml</span>
+                  </div>
                 </div>
                 <div className="grid grid-cols-4 gap-2">
                   {[1500, 2000, 2500, 3000].map((val) => (
@@ -599,14 +613,23 @@ export default function SettingsPage() {
 
               {/* Sleep Target */}
               <div className="space-y-2 pt-1">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <label className="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                     <Moon className="h-4 w-4 text-indigo-500" />
                     <span>{t.settings.dailySleepGoal}</span>
                   </label>
-                  <span className="text-sm font-extrabold text-indigo-600 dark:text-indigo-400 font-mono">
-                    {dailySleepGoal} {locale === 'th' ? 'ชั่วโมง' : 'hours'}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="number"
+                      min={4}
+                      max={14}
+                      step={0.5}
+                      value={dailySleepGoal}
+                      onChange={(e) => setDailySleepGoalState(Number(e.target.value) || 0)}
+                      className="w-20 px-2.5 py-1 text-right text-sm font-extrabold text-indigo-600 dark:text-indigo-400 font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    />
+                    <span className="text-xs font-bold text-slate-500">{locale === 'th' ? 'ชม.' : 'hrs'}</span>
+                  </div>
                 </div>
                 <div className="grid grid-cols-4 gap-2">
                   {[7, 7.5, 8, 8.5].map((val) => (
@@ -628,14 +651,23 @@ export default function SettingsPage() {
 
               {/* Calories Target */}
               <div className="space-y-2 pt-1">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <label className="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                     <Utensils className="h-4 w-4 text-emerald-500" />
                     <span>{t.settings.dailyCaloriesGoal}</span>
                   </label>
-                  <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
-                    {dailyCalorieGoal.toLocaleString()} kcal
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="number"
+                      min={800}
+                      max={5000}
+                      step={50}
+                      value={dailyCalorieGoal}
+                      onChange={(e) => setDailyCalorieGoalState(Number(e.target.value) || 0)}
+                      className="w-24 px-2.5 py-1 text-right text-sm font-extrabold text-emerald-600 dark:text-emerald-400 font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                    <span className="text-xs font-bold text-slate-500">kcal</span>
+                  </div>
                 </div>
                 <div className="grid grid-cols-4 gap-2">
                   {[1600, 1800, 2000, 2200].map((val) => (
@@ -664,6 +696,60 @@ export default function SettingsPage() {
                 <span>{locale === 'th' ? 'บันทึกเป้าหมายสุขภาพ' : 'Save Health Targets'}</span>
               </button>
             </form>
+          </div>
+
+          {/* Bug Report & User Feedback Card */}
+          <div className="bg-white dark:bg-slate-900 rounded-[28px] p-6 border border-slate-100 dark:border-slate-800 shadow-[0_4px_25px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_25px_rgba(0,0,0,0.3)] space-y-3">
+            <div className="flex items-center gap-2.5">
+              <MessageCircle className="h-5 w-5 text-amber-500" />
+              <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-white">
+                {locale === 'th' ? 'แจ้งปัญหา (Bug) / ข้อเสนอแนะ' : 'Report a Bug / Feedback'}
+              </h2>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {locale === 'th'
+                ? 'พบปัญหาการใช้งานหรือมีข้อเสนอแนะ? พิมพ์แจ้งทีมพัฒนาได้ทันทีเลยครับ'
+                : 'Found a bug or have a suggestion? Send it directly to the team.'}
+            </p>
+            <textarea
+              rows={3}
+              value={feedbackText}
+              onChange={(e) => setFeedbackText(e.target.value)}
+              placeholder={locale === 'th' ? 'อธิบายปัญหาที่พบ หรือข้อเสนอแนะ...' : 'Describe the issue or feedback...'}
+              className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none"
+            />
+            {feedbackSent && (
+              <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                {locale === 'th' ? '✅ ส่งข้อมูลเรียบร้อย ขอบคุณสำหรับคำแนะนำครับ!' : '✅ Feedback sent! Thank you.'}
+              </p>
+            )}
+            <button
+              type="button"
+              disabled={sendingFeedback || !feedbackText.trim()}
+              onClick={async () => {
+                if (!feedbackText.trim()) return;
+                setSendingFeedback(true);
+                try {
+                  const res = await fetch('/api/user/feedback', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: feedbackText.trim(), category: 'bug' }),
+                  });
+                  if (res.ok) {
+                    setFeedbackText('');
+                    setFeedbackSent(true);
+                    setTimeout(() => setFeedbackSent(false), 3500);
+                  }
+                } finally {
+                  setSendingFeedback(false);
+                }
+              }}
+              className="w-full py-2.5 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white rounded-2xl text-sm font-bold transition-all cursor-pointer"
+            >
+              {sendingFeedback
+                ? (locale === 'th' ? 'กำลังส่ง...' : 'Sending...')
+                : (locale === 'th' ? 'ส่งแจ้งปัญหา / Feedback' : 'Send Feedback')}
+            </button>
           </div>
 
           {/* Sound & Haptics Feedback Card */}
@@ -877,6 +963,60 @@ export default function SettingsPage() {
                 {saving ? t.common.saving : t.settings.savePrefs}
               </button>
             </form>
+          </div>
+
+          {/* Bug Report & User Feedback Card */}
+          <div className="bg-white dark:bg-slate-900 rounded-[28px] p-6 border border-slate-100 dark:border-slate-800 shadow-[0_4px_25px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_25px_rgba(0,0,0,0.3)] space-y-3">
+            <div className="flex items-center gap-2.5">
+              <MessageCircle className="h-5 w-5 text-amber-500" />
+              <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-white">
+                {locale === 'th' ? 'แจ้งปัญหา (Bug) / ข้อเสนอแนะ' : 'Report a Bug / Feedback'}
+              </h2>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {locale === 'th'
+                ? 'พบปัญหาการใช้งานหรือมีข้อเสนอแนะ? พิมพ์แจ้งทีมพัฒนาได้ทันทีเลยครับ'
+                : 'Found a bug or have a suggestion? Send it directly to the team.'}
+            </p>
+            <textarea
+              rows={3}
+              value={feedbackText}
+              onChange={(e) => setFeedbackText(e.target.value)}
+              placeholder={locale === 'th' ? 'อธิบายปัญหาที่พบ หรือข้อเสนอแนะ...' : 'Describe the issue or feedback...'}
+              className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none"
+            />
+            {feedbackSent && (
+              <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                {locale === 'th' ? '✅ ส่งข้อมูลเรียบร้อย ขอบคุณสำหรับคำแนะนำครับ!' : '✅ Feedback sent! Thank you.'}
+              </p>
+            )}
+            <button
+              type="button"
+              disabled={sendingFeedback || !feedbackText.trim()}
+              onClick={async () => {
+                if (!feedbackText.trim()) return;
+                setSendingFeedback(true);
+                try {
+                  const res = await fetch('/api/user/feedback', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: feedbackText.trim(), category: 'bug' }),
+                  });
+                  if (res.ok) {
+                    setFeedbackText('');
+                    setFeedbackSent(true);
+                    setTimeout(() => setFeedbackSent(false), 3500);
+                  }
+                } finally {
+                  setSendingFeedback(false);
+                }
+              }}
+              className="w-full py-2.5 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white rounded-2xl text-sm font-bold transition-all cursor-pointer"
+            >
+              {sendingFeedback
+                ? (locale === 'th' ? 'กำลังส่ง...' : 'Sending...')
+                : (locale === 'th' ? 'ส่งแจ้งปัญหา / Feedback' : 'Send Feedback')}
+            </button>
           </div>
 
           {/* LINE Official Account Integration Card */}
