@@ -28,6 +28,7 @@ import {
   Download,
   Trash2,
   AlertTriangle,
+  MessageCircle,
   Volume2,
   VolumeX,
   Target,
