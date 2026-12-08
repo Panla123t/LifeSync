@@ -66,7 +66,7 @@ export default function FloatingGlassModal({
 
       {/* Floating Glass Window */}
       <div 
-        className={`relative z-10 w-full max-w-md max-h-[88vh] overflow-y-auto overflow-x-hidden no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden bg-white/85 dark:bg-slate-900/90 backdrop-blur-3xl border border-white/80 dark:border-slate-700/60 rounded-t-[36px] sm:rounded-[36px] p-6 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] ring-1 ${ringStyles} animate-in slide-in-from-bottom-8 sm:zoom-in-95 duration-200`}
+        className={`relative z-10 w-full max-w-md max-h-[90vh] overflow-y-auto overflow-x-hidden no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden bg-white/85 dark:bg-slate-900/90 backdrop-blur-3xl border border-white/80 dark:border-slate-700/60 rounded-t-[32px] sm:rounded-[36px] p-4 sm:p-6 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] ring-1 ${ringStyles} animate-in slide-in-from-bottom-8 sm:zoom-in-95 duration-200`}
         role="dialog"
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
@@ -82,15 +82,15 @@ export default function FloatingGlassModal({
         <div className="w-12 h-1.5 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mb-3 sm:hidden" />
 
         {/* Window Header */}
-        <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100 dark:border-slate-800/80 relative z-10">
-          <div className="flex items-center gap-2.5">
+        <div className="flex items-center justify-between gap-2 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-slate-100 dark:border-slate-800/80 relative z-10">
+          <div className="flex items-center gap-2.5 min-w-0">
             {icon && <div className="flex-shrink-0">{icon}</div>}
-            <div>
-              <h2 className="text-base font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+            <div className="min-w-0">
+              <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2 truncate">
                 {title}
               </h2>
               {badge && (
-                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block truncate">
                   {badge}
                 </span>
               )}
@@ -100,7 +100,7 @@ export default function FloatingGlassModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="flex-shrink-0 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-slate-800 dark:hover:text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer"
             aria-label="Close"
           >
             <X className="h-4 w-4" />
