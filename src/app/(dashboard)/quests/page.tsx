@@ -694,7 +694,7 @@ export default function QuestsPage() {
               </div>
             ) : (
               <div className="space-y-2.5 pt-1">
-                {allMembers.map((member, idx) => {
+                {allMembers.slice(0, 10).map((member, idx) => {
                   const rank = idx + 1;
                   const isCheered = cheeredIds.includes(member.id);
                   const role = locale === 'th' ? member.roleTh : member.roleEn;
