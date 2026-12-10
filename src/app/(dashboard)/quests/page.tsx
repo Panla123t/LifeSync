@@ -748,14 +748,8 @@ export default function QuestsPage() {
                         </div>
                       </div>
 
-                      {/* Right: Streak & Points & Cheer Button */}
+                      {/* Right: Points & Cheer Button */}
                       <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pl-10 sm:pl-0">
-                        {/* Streak Pill */}
-                        <div className="hidden sm:flex items-center gap-1 bg-orange-50 dark:bg-orange-950/50 text-orange-600 dark:text-orange-400 px-2 py-1 rounded-xl text-[10px] font-bold">
-                          <Flame className="h-3 w-3 fill-orange-500 text-orange-500" />
-                          <span>{member.streak} {t.quests.streakDays}</span>
-                        </div>
-
                         {/* Points */}
                         <div className="text-right">
                           <span className="text-xs font-extrabold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 rounded-xl border border-amber-200/50 dark:border-amber-800/40 inline-block">
